@@ -1,0 +1,20 @@
+parameters:
+  - name: name
+    type: string
+
+steps:
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: 'reports/junit/*.xml'
+      testRunTitle: ${{ parameters.name }}
+      mergeTestResults: true
+    displayName: Publicar resultados na aba Tests
+
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: reports
+      artifact: relatorios-${{ parameters.name }}-$(System.JobAttempt)
+    displayName: Publicar relatórios HTML e screenshots
