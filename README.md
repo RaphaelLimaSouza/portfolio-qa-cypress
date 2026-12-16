@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.cypress.io"><img src="https://img.shields.io/badge/Cypress-17202C?style=for-the-badge&logo=cypress&logoColor=white" /></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" /></a>
-  <a href="https://www.postman.com"><img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" /></a>
-  <a href="https://azure.microsoft.com/products/devops/pipelines"><img src="https://img.shields.io/badge/Azure_Pipelines-0078D7?style=for-the-badge&logo=azurepipelines&logoColor=white" /></a>
-  <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" /></a>
+  <a href="https://www.cypress.io"><img src="https://img.shields.io/badge/Cypress-171717?style=for-the-badge&logo=cypress&logoColor=FE6A00" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-171717?style=for-the-badge&logo=typescript&logoColor=FE6A00" /></a>
+  <a href="https://www.postman.com"><img src="https://img.shields.io/badge/Postman-171717?style=for-the-badge&logo=postman&logoColor=FE6A00" /></a>
+  <a href="https://azure.microsoft.com/products/devops/pipelines"><img src="https://img.shields.io/badge/Azure_Pipelines-171717?style=for-the-badge&logo=azurepipelines&logoColor=FE6A00" /></a>
+  <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/GitHub_Actions-171717?style=for-the-badge&logo=githubactions&logoColor=FE6A00" /></a>
 </p>
 
 <p align="center">
