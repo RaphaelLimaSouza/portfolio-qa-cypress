@@ -1,0 +1,56 @@
+# Pipeline de qualidade no Azure DevOps
+# Roda em todo push na main, em pull requests e todo dia às 07h (horário de Brasília).
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+schedules:
+  - cron: '0 10 * * *' # 07:00 BRT
+    displayName: Regressão diária
+    branches:
+      include: [main]
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  NODE_VERSION: '20.x'
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+  CYPRESS_CACHE_FOLDER: $(Pipeline.Workspace)/.cypress
+
+stages:
+  - stage: Qualidade
+    displayName: Testes automatizados
+    jobs:
+      - job: API_Cypress
+        displayName: API · Cypress
+        steps:
+          - template: pipelines/templates/install-steps.yml
+          - script: npm run test:api
+            displayName: Executar testes de API (Cypress)
+          - template: pipelines/templates/publish-steps.yml
+            parameters: { name: api-cypress }
+
+      - job: Front_E2E
+        displayName: Front · E2E Cypress
+        steps:
+          - template: pipelines/templates/install-steps.yml
+          - script: npm run test:front
+            displayName: Executar testes E2E (Cypress)
+          - template: pipelines/templates/publish-steps.yml
+            parameters: { name: front-e2e }
+
+      - job: API_Postman
+        displayName: API · Postman/Newman
+        steps:
+          - template: pipelines/templates/install-steps.yml
+          - script: npm run test:postman
+            displayName: Executar collection Postman (Newman)
+          - template: pipelines/templates/publish-steps.yml
+            parameters: { name: api-postman }
